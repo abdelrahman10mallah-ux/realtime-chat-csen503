@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Runtime data (SQLite database + WAL files)
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Local environment
+.env
+
+# Benchmark scratch output (keep bench/results/ committed)
+bench/tmp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+*.log

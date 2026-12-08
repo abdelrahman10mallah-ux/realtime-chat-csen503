@@ -1,0 +1,30 @@
+{
+  "name": "realtime-chat-csen503",
+  "version": "1.0.0",
+  "description": "CSEN 503 Real-Time Client-Server Messaging System (Node.js, Socket.IO, SQLite) with JSON and custom binary CMP protocols",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test --test-concurrency=1 tests/network.test.js tests/reliability.test.js tests/protocols.test.js tests/features.test.js",
+    "bench": "node bench/run.js",
+    "reset-db": "node -e \"require('fs').rmSync('data',{recursive:true,force:true});console.log('Database deleted')\"",
+    "test:browser": "node tests/e2e/browser.e2e.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.19.0",
+    "socket.io-client": "^4.8.4"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "private": true,
+  "overrides": {
+    "ws": "^8.22.3"
+  }
+}
