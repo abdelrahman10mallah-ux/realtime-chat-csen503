@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "date": "2026-12-01T20:38:07.229Z",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 2,
+    "platform": "linux 6.18.44-fc-v1045",
+    "node": "v22.23.5",
+    "target": "in-process server on localhost (loopback, no Wi-Fi)",
+    "mode": "full"
+  },
+  "m1": {
+    "json": {
+      "n": 1000,
+      "mean": 0.26,
+      "p50": 0.195,
+      "p95": 0.375,
+      "p99": 1.234,
+      "min": 0.123,
+      "max": 9.143
+    },
+    "cmp": {
+      "n": 1000,
+      "mean": 0.357,
+      "p50": 0.208,
+      "p95": 0.595,
+      "p99": 5.062,
+      "min": 0.119,
+      "max": 11.24
+    }
+  },
+  "m2": {
+    "sizes": {
+      "chat": [
+        {
+          "bodyChars": 5,
+          "sendJson": 120,
+          "sendCmp": 74,
+          "msgJson": 166,
+          "msgCmp": 104,
+          "savingPct": 37.8
+        },
+        {
+          "bodyChars": 50,
+          "sendJson": 165,
+          "sendCmp": 119,
+          "msgJson": 211,
+          "msgCmp": 149,
+          "savingPct": 28.7
+        },
+        {
+          "bodyChars": 200,
+          "sendJson": 315,
+          "sendCmp": 269,
+          "msgJson": 361,
+          "msgCmp": 299,
+          "savingPct": 16
+        },
+        {
+          "bodyChars": 1000,
+          "sendJson": 1115,
+          "sendCmp": 1069,
+          "msgJson": 1161,
+          "msgCmp": 1099,
+          "savingPct": 4.7
+        }
+      ],
+      "control": [
+        {
+          "type": "PING",
+          "json": 60,
+          "cmp": 34
+        },
+        {
+          "type": "ACK",
+          "json": 125,
+          "cmp": 81
+        }
+      ]
+    },
+    "speed": {
+      "json": {
+        "encodeUs": 1.204,
+        "decodeUs": 1.172
+      },
+      "cmp": {
+        "encodeUs": 2.511,
+        "decodeUs": 2.742
+      }
+    },
+    "throughput": {
+      "json": {
+        "messages": 5000,
+        "ms": 533.9,
+        "msgsPerSec": 9366,
+        "recipientBytes": 1152868,
+        "bytesPerMsgOnWire": 230.6
+      },
+      "cmp": {
+        "messages": 5000,
+        "ms": 652.5,
+        "msgsPerSec": 7663,
+        "recipientBytes": 838936,
+        "bytesPerMsgOnWire": 167.8
+      }
+    }
+  },
+  "m3": [
+    {
+      "clients": 2,
+      "fanoutLatencyMean": 0.177,
+      "fanoutLatencyP95": 0.241,
+      "sentPerSec": 6877,
+      "deliveredPerSec": 6877
+    },
+    {
+      "clients": 4,
+      "fanoutLatencyMean": 0.24,
+      "fanoutLatencyP95": 0.329,
+      "sentPerSec": 6159,
+      "deliveredPerSec": 18478
+    },
+    {
+      "clients": 8,
+      "fanoutLatencyMean": 0.335,
+      "fanoutLatencyP95": 0.447,
+      "sentPerSec": 4796,
+      "deliveredPerSec": 33573
+    },
+    {
+      "clients": 16,
+      "fanoutLatencyMean": 0.639,
+      "fanoutLatencyP95": 0.995,
+      "sentPerSec": 2854,
+      "deliveredPerSec": 42808
+    },
+    {
+      "clients": 32,
+      "fanoutLatencyMean": 1.082,
+      "fanoutLatencyP95": 2.201,
+      "sentPerSec": 1838,
+      "deliveredPerSec": 56980
+    },
+    {
+      "clients": 48,
+      "fanoutLatencyMean": 1.639,
+      "fanoutLatencyP95": 2.969,
+      "sentPerSec": 1217,
+      "deliveredPerSec": 57184
+    }
+  ],
+  "m4": {
+    "groupVsDm": {
+      "dm": {
+        "n": 500,
+        "mean": 0.158,
+        "p50": 0.103,
+        "p95": 0.2,
+        "p99": 0.582,
+        "min": 0.077,
+        "max": 6.354
+      },
+      "group4": {
+        "n": 500,
+        "mean": 0.197,
+        "p50": 0.155,
+        "p95": 0.267,
+        "p99": 0.742,
+        "min": 0.118,
+        "max": 7.315
+      }
+    },
+    "sync": [
+      {
+        "missed": 10,
+        "jsonMs": 0.73,
+        "cmpMs": 0.51,
+        "jsonKB": 1.9,
+        "cmpKB": 1.4,
+        "complete": true
+      },
+      {
+        "missed": 100,
+        "jsonMs": 1.16,
+        "cmpMs": 1.75,
+        "jsonKB": 17.8,
+        "cmpKB": 13.8,
+        "complete": true
+      },
+      {
+        "missed": 1000,
+        "jsonMs": 5.63,
+        "cmpMs": 8.95,
+        "jsonKB": 181.7,
+        "cmpKB": 141.6,
+        "complete": true
+      },
+      {
+        "missed": 5000,
+        "jsonMs": 26.11,
+        "cmpMs": 31.12,
+        "jsonKB": 916.6,
+        "cmpKB": 712.1,
+        "complete": true
+      }
+    ],
+    "persistence": {
+      "sqliteFile": {
+        "latency": {
+          "n": 500,
+          "mean": 0.175,
+          "p50": 0.121,
+          "p95": 0.202,
+          "p99": 0.709,
+          "min": 0.098,
+          "max": 8.445
+        },
+        "serverProcessingAvgMs": 0.092,
+        "serverProcessingP95Ms": 0.101
+      },
+      "inMemory": {
+        "latency": {
+          "n": 500,
+          "mean": 0.138,
+          "p50": 0.112,
+          "p95": 0.223,
+          "p99": 0.454,
+          "min": 0.086,
+          "max": 1.844
+        },
+        "serverProcessingAvgMs": 0.051,
+        "serverProcessingP95Ms": 0.095
+      }
+    }
+  }
+}

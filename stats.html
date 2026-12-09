@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relay · Server Monitor</title>
+  <link rel="stylesheet" href="/css/stats.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Server Monitor</h1>
+      <p>Live statistics pushed every second over the Socket.IO <code>/monitor</code> namespace</p>
+    </div>
+    <span id="live" class="live off">disconnected</span>
+  </header>
+
+  <main>
+    <section class="cards">
+      <article class="card"><h3>Active connections</h3><p id="activeConnections" class="big">0</p><small>peak <span id="peakConnections">0</span> · users <span id="onlineUsers">0</span></small></article>
+      <article class="card"><h3>Messages / s</h3><p id="messagesPerSec" class="big">0</p><small>10 s avg <span id="msgAvg">0</span></small></article>
+      <article class="card"><h3>Inbound</h3><p id="bytesIn" class="big">0 B/s</p><small><span id="framesIn">0</span> frames/s</small></article>
+      <article class="card"><h3>Outbound</h3><p id="bytesOut" class="big">0 B/s</p><small><span id="framesOut">0</span> frames/s</small></article>
+      <article class="card"><h3>Server processing</h3><p id="procAvg" class="big">0 ms</p><small>p95 <span id="procP95">0</span> ms · max <span id="procMax">0</span> ms</small></article>
+      <article class="card"><h3>Client RTT (avg)</h3><p id="rttAvg" class="big">— ms</p><small>reported by phones via PING</small></article>
+    </section>
+
+    <section class="panel">
+      <h2>Throughput — last 60 seconds</h2>
+      <canvas id="chart" height="160"></canvas>
+      <p class="legend"><i class="sw a"></i> bytes in/s <i class="sw b"></i> bytes out/s <i class="sw c"></i> messages/s</p>
+    </section>
+
+    <section class="grid2">
+      <div class="panel">
+        <h2>Totals</h2>
+        <table class="kv" id="totals"></table>
+      </div>
+      <div class="panel">
+        <h2>By protocol</h2>
+        <table class="data" id="protocols">
+          <thead><tr><th>Protocol</th><th>Clients</th><th>Msgs</th><th>Frames in/out</th><th>Bytes in/out</th><th>Avg bytes/frame</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Connected clients</h2>
+      <div class="scroll">
+        <table class="data" id="clients">
+          <thead><tr><th>User</th><th>IP address</th><th>Protocol</th><th>Transport</th><th>Connected</th><th>Frames in/out</th><th>RTT</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Event log</h2>
+      <ul id="events" class="events"></ul>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/stats.js"></script>
+</body>
+</html>
