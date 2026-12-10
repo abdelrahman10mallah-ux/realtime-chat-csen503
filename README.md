@@ -11,7 +11,7 @@ It supports two application-layer protocols, a text one (**JSON**) and our own b
 | *Student 1: name, ID* | Network/link layer, server bootstrap, monitoring, performance | [docs/students/STUDENT_1.md](docs/students/STUDENT_1.md) |
 | *Student 2: name, ID* | Transport layer & reliability (no loss / no duplicates / sync) | [docs/students/STUDENT_2.md](docs/students/STUDENT_2.md) |
 | *Student 3: name, ID* | Application-layer protocols (JSON + custom CMP) & chat UI rendering | [docs/students/STUDENT_3.md](docs/students/STUDENT_3.md) |
-| *Student 4: name, ID* | Additional features: accounts + database, group chat, client app | [docs/students/STUDENT_4.md](docs/students/STUDENT_4.md) |
+| *Student 4: Abdullah Hesham Mohamed Tolba, 64-7785* | Additional features: accounts + database, group chat, client app | docs/DESIGN.md section 5 |
 
 <p align="center">
   <img src="docs/screenshots/mobile-list.png" width="200" alt="Conversation list" />
