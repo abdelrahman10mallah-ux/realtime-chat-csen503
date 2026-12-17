@@ -1,6 +1,6 @@
 # Relay: Real-Time Client-Server Messaging System
-**CSEN 503 · Winter 2026 · Instructor: Amr Saber** · Team: *Abdelrahman Effat, 64-6731* · *Maamoun Ahmed, 64-7634* · *Abdelrahman El Mallah, 64-6677* · *Abdullah Hesham Mohamed Tolba, 64-7785*
-Repository: *[GitHub URL]* · Stack: Node.js 22+, Express, Socket.IO 4, SQLite (built-in `node:sqlite`), HTML/CSS/JS
+**CSEN 503 · Winter 2026 · Instructor: Amr Saber** · Team: *Student 1: Abdelrahman Effat, 64-6731* · *Student 2: Maamoun Ahmed, 64-7634* · *Student 3: Abdelrahman El Mallah, 64-6677* · *Student 4: Abdullah Hesham Mohamed Tolba, 64-7785*
+Repository: https://github.com/abdelrahman10mallah-ux/realtime-chat-csen503 · Stack: Node.js 22+, Express, Socket.IO 4, SQLite (built-in `node:sqlite`), HTML/CSS/JS
 
 ## 1. Architecture overview
 - **One laptop = server**: an HTTP server that also hosts the WebSocket endpoint (Socket.IO). **Four phones = clients**: a mobile web app in the browser, with nothing to install.
@@ -54,17 +54,14 @@ Repository: *[GitHub URL]* · Stack: Node.js 22+, Express, Socket.IO 4, SQLite (
   - Passwords are stored as **scrypt** hashes with a per-user salt and compared with `timingSafeEqual`. Login returns a random 256-bit session token, used by the REST calls and the socket handshake.
   - All messages are kept in SQLite (WAL mode), so the **full history appears on any device** after login, even after a server restart.
   - A `serverId` lets clients discard stale caches when the database is reset.
+  - **Known limits:** traffic is plain HTTP, so passwords and tokens are not encrypted on Wi-Fi. Passwords need only 4 characters, there is no password reset, and the login token is kept in the browser's localStorage.
 - **Feature 2: group chat.**
   - Any user creates a named group (2–50 members), in a single SQL transaction.
   - Members are notified live (`GROUP` frame), and messages fan out to every member's devices.
   - Separate chat logs: each DM (`dm:a:b`) and each group (`g:…`) is its own conversation with its own unread badge.
-- **Extras**: presence (online dots), a typing indicator, ✓ (stored) / clock (pending) delivery status, a live protocol switch, a one-tap latency test, and a monitoring dashboard (`/stats.html`) showing:
-  - connections and messages/s;
-  - bytes/s in and out;
-  - per-protocol bytes;
-  - processing time p50/p95;
-  - per-client IP, transport and RTT;
-  - duplicates suppressed, malformed frames rejected, and an event log.
+  - **Known limits:** members are fixed when the group is created. You cannot add, remove, or leave members, and you cannot delete a group.
+- **Extras:** presence (online dots), ✓ (stored) / clock (pending) delivery status, and a live protocol switch.
+- **Other team additions:** a typing indicator (Student 2), a one-tap latency test (tap the RTT pill), and a monitoring dashboard (`/stats.html`, Student 1).
 
 ## 6. Performance evaluation (full method and tables: `docs/PERFORMANCE.md`)
 | Metric | Result (loopback, `npm run bench`) |
@@ -75,7 +72,7 @@ Repository: *[GitHub URL]* · Stack: Node.js 22+, Express, Socket.IO 4, SQLite (
 | **M4a Group vs DM** (feature 2) | 3-recipient group mean 0.20 ms vs DM 0.16 ms: fan-out costs about 0.02 ms per extra recipient. |
 | **M4b DB history sync** (feature 1) | 1000 missed messages delivered in 5.6 ms (JSON, 182 KB) / 9.0 ms (CMP, 142 KB), 100 % complete. |
 | **M4c Persistence cost** | SQLite file 0.092 ms vs in-memory 0.051 ms processing per message, for full durability. |
-| **M5 Wi-Fi near vs far** | *Measured with the phones' RTT test: near __ ms, medium __ ms, far __ ms, loss __ %.* |
+| **M5 Wi-Fi near vs far** | *Not measured: no access point available for the distance test. Replace this row with the phones' RTT results (near / medium / far: avg, p95, loss %) if measured.* |
 
 ## 7. Verification
 - **23 automated tests** (`npm test`) on real sockets, mapped to the grading items:
