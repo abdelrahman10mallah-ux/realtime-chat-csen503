@@ -1,5 +1,5 @@
 # Relay: Real-Time Client-Server Messaging System
-**CSEN 503 · Winter 2026 · Instructor: Amr Saber** · Team: *[Student 1 name, ID]* · *[Student 2]* · *[Student 3]* · *[Student 4]*
+**CSEN 503 · Winter 2026 · Instructor: Amr Saber** · Team: *Abdelrahman Effat, 64-6731* · *Maamoun Ahmed, 64-7634* · *Abdelrahman El Mallah, 64-6677* · *Abdullah Hesham Mohamed Tolba, 64-7785*
 Repository: *[GitHub URL]* · Stack: Node.js 22+, Express, Socket.IO 4, SQLite (built-in `node:sqlite`), HTML/CSS/JS
 
 ## 1. Architecture overview
