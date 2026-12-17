@@ -72,7 +72,7 @@ Repository: https://github.com/abdelrahman10mallah-ux/realtime-chat-csen503 · S
 | **M4a Group vs DM** (feature 2) | 3-recipient group mean 0.20 ms vs DM 0.16 ms: fan-out costs about 0.02 ms per extra recipient. |
 | **M4b DB history sync** (feature 1) | 1000 missed messages delivered in 5.6 ms (JSON, 182 KB) / 9.0 ms (CMP, 142 KB), 100 % complete. |
 | **M4c Persistence cost** | SQLite file 0.092 ms vs in-memory 0.051 ms processing per message, for full durability. |
-| **M5 Wi-Fi near vs far** | *Not measured: no access point available for the distance test. Replace this row with the phones' RTT results (near / medium / far: avg, p95, loss %) if measured.* |
+| **M5 Wi-Fi near vs far** (phone RTT test, 50 pings each, real Wi-Fi) | Near the laptop: avg 45 ms, p50 27 ms, p95 116 ms, max 206 ms, loss 0 %. Far (another room): avg 160.3 ms, p50 96 ms, p95 620 ms, max 822 ms, loss 0 %. Distance increases latency and jitter, with no packet loss. |
 
 ## 7. Verification
 - **23 automated tests** (`npm test`) on real sockets, mapped to the grading items:
