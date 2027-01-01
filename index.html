@@ -117,7 +117,7 @@ try{
 const noon=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const startOf=d=>{const x=noon(d);x.setDate(x.getDate()-((x.getDay()-5+7)%7));return x};
-const BACK=0,AHEAD=26,CUR=BACK;
+const BACK=52,AHEAD=26,CUR=BACK;
 const base=startOf(new Date());
 const weeks=[];
 for(let o=-BACK;o<=AHEAD;o++){
@@ -136,7 +136,7 @@ function rangeText(w){
 }
 
 /* state: marks keyed "weekStart|day_item", values true | "x" | "y" */
-let saved={},pending={},ready=false,ref=null,busy=false,vis=CUR;
+let saved={},pending={},ready=false,ref=null,busy=false,vis=CUR,lo=CUR;
 const marks=()=>({...saved,...pending});
 const score=(v,i)=>v===true?1:v==="y"?0.5:v==="x"?0:i===0?null:0;
 const ringHTML='<figure><svg viewBox="0 0 100 100" role="img"><circle class="trk" cx="50" cy="50" r="42"/><circle class="arc" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/><text x="50" y="58">0%</text></svg><figcaption></figcaption></figure>';
@@ -182,7 +182,9 @@ function setRing(fig,f,cap){
 function render(){
   const m=marks(),tk=iso(new Date());
   const avg=l=>{const a=l.map(c=>score(m[c.k],c.i)).filter(s=>s!==null);return a.length?a.reduce((s,x)=>s+x,0)/a.length:0};
-  weeks.forEach(w=>{
+  setLo(m);
+  weeks.forEach((w,wi)=>{
+    if(wi<lo)return;
     const tj=w.iso.indexOf(tk),sj=w.sel!==null?w.sel:(tj>=0?tj:0);
     w.heads.forEach((h,j)=>{h.classList.toggle("today",j===tj);h.classList.toggle("sel",j===sj)});
     w.cells.forEach(c=>{
@@ -202,7 +204,7 @@ function chrome(){
   const w=weeks[vis],[h,g]=rangeText(w);
   $("ttl").textContent=h;$("sub").textContent=g;
   $("jump").hidden=vis===CUR;
-  $("prev").disabled=vis===0;$("next").disabled=vis===weeks.length-1;
+  $("prev").disabled=vis<=lo;$("next").disabled=vis===weeks.length-1;
   $("cd").disabled=!ready||w.iso.indexOf(iso(new Date()))<0;
   $("cw").disabled=!ready;
 }
@@ -238,12 +240,17 @@ function confirmable(btn,keys){
 const resetD=confirmable($("cd"),()=>{const w=weeks[vis],tj=w.iso.indexOf(iso(new Date()));return w.cells.filter(c=>c.j===tj).map(c=>c.k)});
 const resetW=confirmable($("cw"),()=>weeks[vis].cells.map(c=>c.k));
 
-/* paging */
+/* paging: pages start at the first week with a record (or this week) */
+function setLo(m){
+  const fd=firstDay(m);let n=CUR;
+  if(fd){const k=iso(startOf(fd)),i=weeks.findIndex(w=>w.key===k);n=i<0?(fd<weeks[0].dates[0]?0:CUR):Math.min(i,CUR)}
+  if(n!==lo){lo=n;pageEls.forEach((el,i)=>{el.hidden=i<lo});if(vis<lo)vis=lo;go(vis,false)}
+}
 function go(i,smooth){
-  i=Math.max(0,Math.min(weeks.length-1,i));
+  i=Math.max(lo,Math.min(weeks.length-1,i));
   if(i!==vis){vis=i;resetD();resetW();chrome()}
   const dir=getComputedStyle(pager).direction==="rtl"?-1:1;
-  pager.scrollTo({left:dir*i*pager.clientWidth,behavior:smooth?"smooth":"instant"});
+  pager.scrollTo({left:dir*(i-lo)*pager.clientWidth,behavior:smooth?"smooth":"instant"});
 }
 $("prev").onclick=()=>go(vis-1,true);
 $("next").onclick=()=>go(vis+1,true);
@@ -252,6 +259,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft")go(vis+1,true);
   if(e.key==="ArrowRight")go(vis-1,true);
 });
+pageEls.forEach((el,i)=>{el.hidden=i<lo});
 go(CUR,false);
 const io=new IntersectionObserver(es=>{
   es.forEach(e=>{
